@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Master’s thesis | Tyler Duffrin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FBF8F3; --surface:#F2ECE3; --ink:#1C1A17; --muted:#5E5850; --line:#DDD4C7; --accent:#2F5F7E;
+  --serif:Calibri,'Carlito',Arial,sans-serif;
+  --sans:Calibri,'Carlito',Arial,sans-serif;
+  color-scheme:light;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#16130F; --surface:#221E19; --ink:#EFE9E0; --muted:#ADA398; --line:#3A332B; --accent:#8CBBDD; color-scheme:dark;}
+}
+:root[data-theme="dark"]{--bg:#16130F; --surface:#221E19; --ink:#EFE9E0; --muted:#ADA398; --line:#3A332B; --accent:#8CBBDD; color-scheme:dark;}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6}
+main{max-width:1180px;margin:0 auto;padding:72px clamp(20px,4vw,48px) 96px}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15;margin:0}
+header{padding-bottom:56px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(2.6rem,7vw,4.4rem);letter-spacing:-0.02em;text-align:center}
+.lede{font-family:var(--serif);font-size:clamp(1.05rem,2.2vw,1.2rem);line-height:1.55;max-width:52em;margin:32px auto 0;text-align:center}
+.facts{color:var(--muted);margin:20px 0 0;font-size:.95rem}
+nav{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px 24px;font-size:.95rem}
+.project{display:grid;grid-template-columns:230px 1fr;gap:16px 56px;padding:56px 0;border-bottom:1px solid var(--line)}
+.rail{font-size:.9rem;color:var(--muted)}
+.rail dt{font-weight:600;color:var(--ink);margin-top:14px}
+.rail dt:first-child{margin-top:0}
+.rail dd{margin:2px 0 0}
+h2{font-size:clamp(1.7rem,4vw,2.2rem);margin-bottom:6px}
+.totop{margin:28px 0 0;font-size:.9rem}
+.totop a{text-decoration:none;font-weight:600}
+.totop a:hover{text-decoration:underline}
+.sub{color:var(--muted);margin:0 0 24px;font-size:.95rem}
+h3{font-size:1.15rem;margin:26px 0 6px;color:var(--accent)}
+.body p{margin:0 0 12px;max-width:78ch}
+.result{background:var(--surface);border-left:3px solid var(--accent);padding:14px 18px;margin-top:22px;max-width:78ch}
+.result p{margin:0}
+.links{display:flex;flex-wrap:wrap;gap:8px 24px;margin:22px 0 0;padding:0;list-style:none;font-weight:500}
+.ctl{display:grid;grid-template-columns:220px 1fr;gap:28px;margin:22px 0 8px;align-items:start}
+.ctl-phone{margin:0}
+.ctl-phone img{width:100%;border-radius:28px;border:6px solid #1c1a17;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.ctl-phone figcaption{color:var(--muted);font-size:.85rem;margin-top:8px;text-align:center}
+.ctl-k{font-weight:700;color:var(--accent);margin:0 0 6px;font-size:.95rem}
+.ctl-notes dl{margin:0 0 18px}
+.ctl-notes dt{font-weight:700;margin-top:10px}
+.ctl-notes dd{margin:2px 0 0;color:var(--ink)}
+.ctl-notes p{margin:0 0 10px}
+.eq{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 14px;overflow-x:auto}
+.flow{list-style:none;padding:0;margin:18px 0 0;counter-reset:none}
+.flow li{position:relative;border:1px solid var(--line);border-left:4px solid var(--accent);background:var(--surface);border-radius:10px;padding:14px 18px;margin:0 0 26px}
+.flow li:not(:last-child)::after{content:"↓";position:absolute;left:50%;bottom:-24px;transform:translateX(-50%);color:var(--muted);font-size:1.1rem}
+.flow li p{margin:0 0 8px}
+.flow li p:last-child{margin-bottom:0}
+.fs{font-weight:700;font-size:1.02rem}
+.fs span{font-weight:400;color:var(--muted);font-size:.85rem;margin-left:8px}
+.flow code,.flow pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem}
+.flow pre{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow-x:auto;margin:6px 0 0}
+.ctl-earlier{font-size:.92rem;color:var(--muted);margin-top:4px}
+@media (max-width:720px){.ctl{grid-template-columns:1fr}.ctl-phone{max-width:220px;margin:0 auto}}
+.sys{margin:26px 0 0;max-width:100%}
+.sys .scroll{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px}
+.sys svg{display:block;width:100%;min-width:600px;height:auto;font-family:var(--sans)}
+.sys .bx{fill:var(--bg);stroke:var(--line);stroke-width:1}
+.sys .hot{fill:var(--accent);fill-opacity:.14;stroke:var(--accent);stroke-width:1.2}
+.sys .t{fill:var(--ink);font-size:14px;font-weight:600}
+.sys .s{fill:var(--muted);font-size:12px}
+.sys .ln{fill:none;stroke:var(--muted);stroke-width:1.3}
+.sys .dash{fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4}
+.sys .head{fill:var(--muted)}
+.sys figcaption{color:var(--muted);font-size:.9rem;margin-top:10px;max-width:78ch}
+.edu{list-style:none;padding:0;margin:14px 0 0;color:var(--muted);font-size:.95rem;display:grid;gap:2px}
+.qs{margin:0 0 12px;padding-left:1.2em;max-width:78ch}
+.qs li{margin-bottom:6px}
+.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:22px 0 0}
+.shots.one{grid-template-columns:1fr}
+.shots figure{margin:0}
+.shots img,.shots video{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:var(--surface)}
+.shots figcaption{color:var(--muted);font-size:.88rem;margin-top:8px;line-height:1.45}
+.prompt{font-family:var(--serif);font-style:italic;font-size:1.08rem;margin:0 0 12px;max-width:78ch}
+@media (max-width:720px){.shots{grid-template-columns:1fr}}
+.tagline{text-align:center;margin-top:12px}
+.contactline{margin-top:6px}
+.tagline:not(.contactline){color:var(--ink);font-size:clamp(1.05rem,2.4vw,1.25rem)}
+.circles{display:flex;justify-content:space-between;align-items:center;gap:clamp(10px,3vw,28px);margin:40px 0 8px}
+.circle{flex:0 0 calc((100% - 2*clamp(10px,3vw,28px))/3);min-width:0;aspect-ratio:1/1;height:auto;border-radius:50%;background:#2F5F7E;border:2px solid #16334A;color:#fff;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 4%;gap:.4em;overflow:hidden;transition:transform .15s ease,background .15s ease;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.circle:hover{transform:translateY(-4px)}
+.circle{position:relative;isolation:isolate}
+.circle img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .3s ease}
+.circle::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(22,51,74,.6),rgba(22,51,74,.88));transition:background .2s ease}
+.circle:hover img{transform:scale(1.06)}
+.circle:hover::after{background:linear-gradient(180deg,rgba(22,51,74,.45),rgba(22,51,74,.8))}
+.circle .c-title{font-weight:800;-webkit-text-stroke:.045em #fff;paint-order:stroke fill;letter-spacing:.01em;font-size:clamp(.85rem,3.7vw,1.8rem);line-height:1.1;hyphens:none;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+
+.circle:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.circle .c-sub{display:flex;flex-wrap:wrap;justify-content:center;gap:.4em .35em;max-width:100%;margin-top:.55em;font-size:clamp(.5rem,1.1vw,.7rem);font-weight:700;line-height:1.2}
+.circle .pill{white-space:nowrap;padding:.28em .6em;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.5);backdrop-filter:blur(2px)}
+@media (max-width:600px){.circles{flex-direction:column;align-items:center;gap:18px}.circle{flex:none;width:min(270px,78vw)}.circle .c-title{font-size:1.6rem}.circle .c-sub{font-size:.78rem}}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.circle{transition:none}.circle:hover{transform:none}}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:48px 0 8px}
+.card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .15s ease,border-color .15s ease}
+.card:hover{transform:translateY(-3px);border-color:var(--accent)}
+.card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-bottom:1px solid var(--line)}
+.card .cb{padding:16px 18px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .kicker{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.card h2{font-size:1.25rem;margin:0}
+.card p{margin:0;color:var(--muted);font-size:.93rem;line-height:1.5}
+.card .more{margin-top:auto;padding-top:10px;color:var(--accent);font-weight:600;font-size:.92rem}
+@media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+@media (max-width:820px){.cards{grid-template-columns:1fr}.card img{aspect-ratio:16/9}}
+footer{padding-top:48px}
+footer h2{font-size:1.6rem;margin-bottom:12px}
+footer ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px 28px}
+@media (max-width:720px){
+  main{padding-top:48px}
+  .project{grid-template-columns:1fr;gap:20px;padding:40px 0}
+  .rail{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+  .rail dt:first-child{margin-top:0}
+}
+.topnav{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 24px;padding-bottom:18px;border-bottom:1px solid var(--line);font-size:.95rem}
+.topnav .home{font-weight:800;font-size:1.15rem;color:var(--ink);text-decoration:none}
+.topnav ul{list-style:none;display:flex;gap:6px 18px;flex-wrap:wrap;margin:0;padding:0}
+.topnav a{text-decoration:none}
+.topnav a[aria-current]{color:var(--ink);font-weight:700;border-bottom:2px solid var(--accent)}
+.pagefoot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:34px 0 0;font-size:.95rem}
+.pagefoot a{text-decoration:none;font-weight:600}
+.pagefoot a:hover{text-decoration:underline}
+.hook{font-size:clamp(1.1rem,2.3vw,1.3rem);font-weight:600;color:var(--ink);margin:18px 0 6px;line-height:1.4}
+.sys .grid{stroke:var(--line);stroke-width:1}
+.sys .one{stroke:var(--muted);stroke-width:1;stroke-dasharray:4 4}
+.sys .ax{stroke:var(--muted);stroke-width:1.3}
+.sys .pre{fill:var(--muted);fill-opacity:.45}
+.sys .post{fill:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+<nav class="topnav" aria-label="Site" id="top"><a class="home" href="index.html">Tyler Duffrin, PhD</a><ul><li><a href="index.html">Home</a></li><li><a href="thesis.html" aria-current="page">Master’s thesis</a></li><li><a href="internship.html">Internship</a></li><li><a href="dissertation.html">Dissertation</a></li></ul></nav>
+<section class="project" id="thesis" aria-labelledby="t-h">
+  <dl class="rail">
+    <dt>Role</dt><dd>Graduate Assistant</dd>
+    <dt>Where</dt><dd>Illinois State University</dd>
+    <dt>When</dt><dd>2021 – 2023</dd>
+    <dt>Advisor</dt><dd>Jeffrey Wagman, PhD</dd>
+    <dt>Specialization</dt><dd>Cognitive &amp; Experimental Sciences</dd>
+    <dt>Methods</dt><dd>Human subjects research</dd>
+    <dt>Outcome</dt><dd>Published in <i>Adaptive Behavior</i>, 2024</dd>
+  </dl>
+  <div class="body">
+    <h2 id="t-h">The Enactive Torch: feeling surface distance through vibrations on the wrist</h2>
+    <p class="sub">Master’s Thesis (M.S., 2023) in Experimental Psychology</p>
+    <p class="hook">Can a buzz on your wrist tell you how far away a wall is as well as a cane can?</p>
+    <h3>The Enactive Torch</h3>
+    <p>The Enactive Torch is a small handheld device, about the size of a TV remote, that lets you feel how far away something is without seeing it. A sensor on the front sends out an invisible infrared beam that measures the distance to whatever you point it at, up to about 4 feet away. A small motor strapped to your wrist turns that distance into vibration: the closer the surface, the stronger the buzz. Sweep it around and you can feel where walls and objects are, much like a cane, but without touching anything.</p>
+    <div class="shots">
+      <figure><img src="media/enactive-torch-1.jpg" alt="The Enactive Torch RT2 device on a wooden table, wired to a small round vibration motor" loading="lazy"><figcaption>The motor is embedded in a Velcro strap applied to the underside of the wrist.</figcaption></figure>
+      <figure><img src="media/enactive-torch-2.jpg" alt="Close-up of the front of the Enactive Torch showing its distance emitter" loading="lazy"><figcaption>Infrared light is emitted from the infrared range sensor.</figcaption></figure>
+    </div>
+    <h3>The science</h3>
+    <p>A long cane tells its user how far away a surface is through forces on the muscles. The Enactive Torch is meant to give the same kind of information through vibration instead. The aim is for users to say, “I can feel how far away this is.”</p>
+    <h3>The question</h3>
+    <p>Can people judge distance just as well with the Torch as with a cane-like rod? And if the two really work the same way, does practicing with one make people better at using the other?</p>
+    <h3>What I did</h3>
+    <p>I designed and ran a study in which 60 participants judged how far away a hidden surface was, using either a wooden rod or the Enactive Torch. They did this before and after a practice session, and I varied which device they practiced with, and whether they got feedback.</p>
+    <div class="shots one">
+      <figure><img src="media/thesis-setup.jpg" alt="Three photos of the lab setup: a hand reaching toward a board behind a black curtain, the board on a measured track, and a tablet display" loading="lazy"><figcaption>The study setup: a target surface hidden behind a curtain, moved to different distances along a measured track.</figcaption></figure>
+    </div>
+    <p>Participants sat with one hand through a curtain and explored a hidden surface placed at a set distance from where they sat. Using either the rod or the Enactive Torch, they felt how far away the surface was. Then, with their other hand, they pulled a pulley to slide a marker, mounted on a toy skateboard, along a track until it sat where they thought the surface was. A second skateboard, hidden underneath and linked to the first, carried a camera over a tape measure, so the researcher could read each estimate on a monitor without the participant seeing it.</p>
+    <figure class="sys"><div class="scroll"><svg viewBox="0 0 760 360" role="img" aria-labelledby="dz-t dz-d"><title id="dz-t">Study design</title><desc id="dz-d">60 participants judged distances with both the rod and the Enactive Torch, then practiced with one device, half with 50 percent inflated feedback and half with none, then judged distances with both devices again.</desc>
+<defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="bx" x="230" y="8" width="300" height="54" rx="8"/><text class="t" x="380.0" y="32.0" text-anchor="middle">Before: 60 participants</text><text class="s" x="380.0" y="50.0" text-anchor="middle">judge distances with the rod and the Torch</text>
+<path class="ln" d="M380 62V84H190V102" marker-end="url(#ah2)"/>
+<path class="ln" d="M380 84H570V102" marker-end="url(#ah2)"/>
+<rect class="hot" x="80" y="104" width="220" height="50" rx="8"/><text class="t" x="190.0" y="126.0" text-anchor="middle">Practice with the rod</text><text class="s" x="190.0" y="144.0" text-anchor="middle">30 people</text>
+<rect class="hot" x="460" y="104" width="220" height="50" rx="8"/><text class="t" x="570.0" y="126.0" text-anchor="middle">Practice with the Torch</text><text class="s" x="570.0" y="144.0" text-anchor="middle">30 people</text>
+<path class="ln" d="M190 154V172H105V190" marker-end="url(#ah2)"/>
+<path class="ln" d="M190 172H275V190" marker-end="url(#ah2)"/>
+<path class="ln" d="M570 154V172H485V190" marker-end="url(#ah2)"/>
+<path class="ln" d="M570 172H655V190" marker-end="url(#ah2)"/>
+<rect class="bx" x="20" y="192" width="170" height="50" rx="8"/><text class="t" x="105.0" y="214.0" text-anchor="middle">Feedback +50%</text><text class="s" x="105.0" y="232.0" text-anchor="middle">15 people</text>
+<rect class="bx" x="195" y="192" width="165" height="50" rx="8"/><text class="t" x="277.5" y="214.0" text-anchor="middle">No feedback</text><text class="s" x="277.5" y="232.0" text-anchor="middle">15 people</text>
+<rect class="bx" x="400" y="192" width="170" height="50" rx="8"/><text class="t" x="485.0" y="214.0" text-anchor="middle">Feedback +50%</text><text class="s" x="485.0" y="232.0" text-anchor="middle">15 people</text>
+<rect class="bx" x="575" y="192" width="165" height="50" rx="8"/><text class="t" x="657.5" y="214.0" text-anchor="middle">No feedback</text><text class="s" x="657.5" y="232.0" text-anchor="middle">15 people</text>
+<path class="ln" d="M105 242V270H657V242M277 242V270M485 242V270"/><path class="ln" d="M380 270V289" marker-end="url(#ah2)"/>
+
+
+
+<rect class="bx" x="230" y="292" width="300" height="54" rx="8"/><text class="t" x="380.0" y="316.0" text-anchor="middle">After: all 60 participants</text><text class="s" x="380.0" y="334.0" text-anchor="middle">judge distances with the rod and the Torch again</text>
+</svg></div><figcaption>Everyone was tested with both devices before and after practice. Each person practiced with only one device, with or without feedback.</figcaption></figure>
+    <div class="result"><p><b>The clever part.</b> During practice, some people were told every distance was 50% farther than it really was. If they adjusted to that, and the adjustment also showed up with the device they never practiced with, it would mean the rod and the Torch give people the same kind of information.</p></div>
+    <h3>What I found</h3>
+    <ul class="qs">
+      <li><b>Both devices worked.</b> With either the rod or the Torch, people’s distance estimates closely tracked the real distances.</li>
+      <li><b>The adjustment carried over completely.</b> People told distances were 50% farther started estimating farther, and that change showed up with both devices, including the one they never practiced with.</li>
+      <li><b>One surprise.</b> Practicing with the rod improved Torch estimates even without any feedback, which hints that exploring with a rod may act as a kind of self-training.</li>
+    </ul>
+    <figure class="sys"><div class="scroll"><svg viewBox="0 0 760 330" role="img" aria-labelledby="bc-t bc-d"><title id="bc-t">Distance scaling before and after practice</title><desc id="bc-d">No feedback group: 0.88 before, 0.92 after. Inflated feedback group: 0.75 before, 1.07 after.</desc>
+<path class="grid" d="M110 270.0H720"/><text class="s" x="100" y="274.0" text-anchor="end">0.0</text>
+<path class="grid" d="M110 233.3H720"/><text class="s" x="100" y="237.3" text-anchor="end">0.2</text>
+<path class="grid" d="M110 196.7H720"/><text class="s" x="100" y="200.7" text-anchor="end">0.4</text>
+<path class="grid" d="M110 160.0H720"/><text class="s" x="100" y="164.0" text-anchor="end">0.6</text>
+<path class="grid" d="M110 123.3H720"/><text class="s" x="100" y="127.3" text-anchor="end">0.8</text>
+<path class="grid" d="M110 86.7H720"/><text class="s" x="100" y="90.7" text-anchor="end">1.0</text>
+<path class="grid" d="M110 50.0H720"/><text class="s" x="100" y="54.0" text-anchor="end">1.2</text>
+<path class="one" d="M110 86.7H720"/><text class="s" x="378" y="80.7" text-anchor="middle">1.0 = one-for-one</text>
+<rect class="pre" x="160" y="109.6" width="64" height="160.4" rx="3"/><text class="t" x="192" y="101.6" text-anchor="middle">0.88</text>
+<rect class="post" x="236" y="101.3" width="64" height="168.7" rx="3"/><text class="t" x="268" y="93.3" text-anchor="middle">0.92</text>
+<text class="t" x="230" y="294" text-anchor="middle">No feedback</text>
+<rect class="pre" x="450" y="132.5" width="64" height="137.5" rx="3"/><text class="t" x="482" y="124.5" text-anchor="middle">0.75</text>
+<rect class="post" x="526" y="73.8" width="64" height="196.2" rx="3"/><text class="t" x="558" y="65.8" text-anchor="middle">1.07</text>
+<text class="t" x="520" y="294" text-anchor="middle">Feedback +50%</text>
+<path class="ax" d="M110 270H720"/>
+<rect class="pre" x="120" y="8" width="14" height="14" rx="2"/><text class="s" x="140" y="20">Before practice</text><rect class="post" x="250" y="8" width="14" height="14" rx="2"/><text class="s" x="270" y="20">After practice</text>
+<text class="s" transform="translate(40 160.0) rotate(-90)" text-anchor="middle">Distance scaling</text>
+</svg></div><figcaption>Distance scaling shows how much people’s estimates grow as the real distance grows. With +50% feedback it jumped from 0.75 to 1.07; without feedback it barely moved.</figcaption></figure>
+    <div class="result"><p>The information people use to perceive distance through a handheld tool appears to be the same whether it comes from a rod or from vibration, which makes the Enactive Torch a promising tool for potential use for individuals without vision. The work was published in <i>Adaptive Behavior</i>.</p></div>
+    <h3>Why it matters</h3>
+    <p>Learning a new assistive device takes time, and people who are blind or have low vision often already know how to use a cane. If skills transfer between a cane and a vibrating device like the Enactive Torch, cane experience could give new users a head start, and training with one could improve the other. More broadly, it shows that a well-designed device can deliver the same perceptual information through a different sense.</p>
+    <ul class="links"><li><a href="media/Tyler-Duffrin-MS-thesis.pdf" target="_blank" rel="noopener">Read the thesis (PDF)</a></li></ul>
+    <div class="pagefoot"><a href="index.html">← Back to home</a><a href="internship.html">Next: Internship →</a></div>
+  </div>
+</section>
+</main>
+</body>
+</html>
