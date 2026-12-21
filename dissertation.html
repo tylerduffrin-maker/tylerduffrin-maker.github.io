@@ -4,183 +4,49 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dissertation | Tyler Duffrin</title>
+<meta name="claude:search" content="A research project page from a portfolio about sensing the weight of virtual tools. Visitors swing two identical-looking sticks to guess which is the hammer, then read three experiments with short videos and technical details. Cream background, blue accent.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#FBF8F3; --surface:#F2ECE3; --ink:#1C1A17; --muted:#5E5850; --line:#DDD4C7; --accent:#1F3C99;
-  --serif:Calibri,'Carlito',Arial,sans-serif;
-  --sans:Calibri,'Carlito',Arial,sans-serif;
-  color-scheme:light;
-  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){--bg:#16130F; --surface:#221E19; --ink:#EFE9E0; --muted:#ADA398; --line:#3A332B; --accent:#9DB4F5; color-scheme:dark;}
-}
-:root[data-theme="dark"]{--bg:#16130F; --surface:#221E19; --ink:#EFE9E0; --muted:#ADA398; --line:#3A332B; --accent:#9DB4F5; color-scheme:dark;}
-*{box-sizing:border-box}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6}
-main{max-width:1180px;margin:0 auto;padding:72px clamp(20px,4vw,48px) 96px}
-a{color:var(--accent)}
-a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15;margin:0}
-header{padding-bottom:56px;border-bottom:1px solid var(--line)}
-h1{font-size:clamp(2.6rem,7vw,4.4rem);letter-spacing:-0.02em;text-align:center}
-.lede{font-family:var(--serif);font-size:clamp(1.05rem,2.2vw,1.2rem);line-height:1.55;max-width:52em;margin:32px auto 0;text-align:center}
-.facts{color:var(--muted);margin:20px 0 0;font-size:.95rem}
-nav{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px 24px;font-size:.95rem}
-.project{display:grid;grid-template-columns:230px 1fr;gap:16px 56px;padding:56px 0;border-bottom:1px solid var(--line)}
-.rail{font-size:.9rem;color:var(--muted)}
-.rail dt{font-weight:600;color:var(--ink);margin-top:14px}
-.rail dt:first-child{margin-top:0}
-.rail dd{margin:2px 0 0}
-h2{font-size:clamp(1.7rem,4vw,2.2rem);margin-bottom:6px}
-.totop{margin:28px 0 0;font-size:.9rem}
-.totop a{text-decoration:none;font-weight:600}
-.totop a:hover{text-decoration:underline}
-.sub{color:var(--muted);margin:0 0 24px;font-size:.95rem}
-h3{font-size:1.15rem;margin:26px 0 6px;color:var(--accent)}
-.body p{margin:0 0 12px;max-width:78ch}
-.result{background:var(--surface);border-left:3px solid var(--accent);padding:14px 18px;margin-top:22px;max-width:78ch}
-.result p{margin:0}
-.links{display:flex;flex-wrap:wrap;gap:8px 24px;margin:22px 0 0;padding:0;list-style:none;font-weight:500}
-.ctl{display:grid;grid-template-columns:220px 1fr;gap:28px;margin:22px 0 8px;align-items:start}
-.ctl-phone{margin:0}
-.ctl-phone img{width:100%;border-radius:28px;border:6px solid #1c1a17;box-shadow:0 6px 18px rgba(0,0,0,.18)}
-.ctl-phone figcaption{color:var(--muted);font-size:.85rem;margin-top:8px;text-align:center}
-.ctl-k{font-weight:700;color:var(--accent);margin:0 0 6px;font-size:.95rem}
-.ctl-notes dl{margin:0 0 18px}
-.ctl-notes dt{font-weight:700;margin-top:10px}
-.ctl-notes dd{margin:2px 0 0;color:var(--ink)}
-.ctl-notes p{margin:0 0 10px}
-.eq{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 14px;overflow-x:auto}
-.flow{list-style:none;padding:0;margin:18px 0 0;counter-reset:none}
-.flow li{position:relative;border:1px solid var(--line);border-left:4px solid var(--accent);background:var(--surface);border-radius:10px;padding:14px 18px;margin:0 0 26px}
-.flow li:not(:last-child)::after{content:"↓";position:absolute;left:50%;bottom:-24px;transform:translateX(-50%);color:var(--muted);font-size:1.1rem}
-.flow li p{margin:0 0 8px}
-.flow li p:last-child{margin-bottom:0}
-.fs{font-weight:700;font-size:1.02rem}
-.fs span{font-weight:400;color:var(--muted);font-size:.85rem;margin-left:8px}
-.flow code,.flow pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem}
-.flow pre{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow-x:auto;margin:6px 0 0}
-.ctl-earlier{font-size:.92rem;color:var(--muted);margin-top:4px}
-@media (max-width:720px){.ctl{grid-template-columns:1fr}.ctl-phone{max-width:220px;margin:0 auto}}
-.sys{margin:26px 0 0;max-width:100%}
-.sys .scroll{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px}
-.sys svg{display:block;width:100%;min-width:600px;height:auto;font-family:var(--sans)}
-.sys .bx{fill:var(--bg);stroke:var(--line);stroke-width:1}
-.sys .hot{fill:var(--accent);fill-opacity:.14;stroke:var(--accent);stroke-width:1.2}
-.sys .t{fill:var(--ink);font-size:14px;font-weight:600}
-.sys .s{fill:var(--muted);font-size:12px}
-.sys .ln{fill:none;stroke:var(--muted);stroke-width:1.3}
-.sys .dash{fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4}
-.sys .head{fill:var(--muted)}
-.sys figcaption{color:var(--muted);font-size:.9rem;margin-top:10px;max-width:78ch}
-.edu{list-style:none;padding:0;margin:14px 0 0;color:var(--muted);font-size:.95rem;display:grid;gap:2px}
-.qs{margin:0 0 12px;padding-left:1.2em;max-width:78ch}
-.qs li{margin-bottom:6px}
-.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:22px 0 0}
-.shots.one{grid-template-columns:1fr}
-.shots figure{margin:0}
-.shots img,.shots video{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:var(--surface)}
-.shots figcaption{color:var(--muted);font-size:.88rem;margin-top:8px;line-height:1.45}
-.prompt{font-family:var(--serif);font-style:italic;font-size:1.08rem;margin:0 0 12px;max-width:78ch}
-@media (max-width:720px){.shots{grid-template-columns:1fr}}
-.tagline{text-align:center;margin-top:12px}
-.contactline{margin-top:6px}
-.tagline:not(.contactline){color:var(--ink);font-size:clamp(1.05rem,2.4vw,1.25rem)}
-.circles{display:flex;justify-content:space-between;align-items:center;gap:clamp(10px,3vw,28px);margin:40px 0 8px}
-.circle{flex:0 0 calc((100% - 2*clamp(10px,3vw,28px))/3);min-width:0;aspect-ratio:1/1;height:auto;border-radius:50%;background:#1F3C99;border:2px solid #142A6B;color:#fff;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 4%;gap:.4em;overflow:hidden;transition:transform .15s ease,background .15s ease;box-shadow:0 2px 6px rgba(0,0,0,.12)}
-.circle:hover{transform:translateY(-4px)}
-.circle{position:relative;isolation:isolate}
-.circle img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .3s ease}
-.circle::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,42,107,.6),rgba(20,42,107,.88));transition:background .2s ease}
-.circle:hover img{transform:scale(1.06)}
-.circle:hover::after{background:linear-gradient(180deg,rgba(20,42,107,.45),rgba(20,42,107,.8))}
-.circle .c-title{font-weight:800;-webkit-text-stroke:.045em #fff;paint-order:stroke fill;letter-spacing:.01em;font-size:clamp(.85rem,3.7vw,1.8rem);line-height:1.1;hyphens:none;text-shadow:0 1px 6px rgba(0,0,0,.6)}
-
-.circle:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
-.circle .c-sub{display:flex;flex-wrap:wrap;justify-content:center;gap:.4em .35em;max-width:100%;margin-top:.55em;font-size:clamp(.5rem,1.1vw,.7rem);font-weight:700;line-height:1.2}
-.circle .pill{white-space:nowrap;padding:.28em .6em;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.5);backdrop-filter:blur(2px)}
-@media (max-width:600px){.circles{flex-direction:column;align-items:center;gap:18px}.circle{flex:none;width:min(270px,78vw)}.circle .c-title{font-size:1.6rem}.circle .c-sub{font-size:.78rem}}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.circle{transition:none}.circle:hover{transform:none}}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:48px 0 8px}
-.card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .15s ease,border-color .15s ease}
-.card:hover{transform:translateY(-3px);border-color:var(--accent)}
-.card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-bottom:1px solid var(--line)}
-.card .cb{padding:16px 18px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
-.card .kicker{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-weight:600}
-.card h2{font-size:1.25rem;margin:0}
-.card p{margin:0;color:var(--muted);font-size:.93rem;line-height:1.5}
-.card .more{margin-top:auto;padding-top:10px;color:var(--accent);font-weight:600;font-size:.92rem}
-@media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
-@media (max-width:820px){.cards{grid-template-columns:1fr}.card img{aspect-ratio:16/9}}
-footer{padding-top:48px}
-footer h2{font-size:1.6rem;margin-bottom:12px}
-footer ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px 28px}
-@media (max-width:720px){
-  main{padding-top:48px}
-  .project{grid-template-columns:1fr;gap:20px;padding:40px 0}
-  .rail{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
-  .rail dt:first-child{margin-top:0}
-}
-.topnav{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 24px;padding-bottom:18px;border-bottom:1px solid var(--line);font-size:.95rem}
-.topnav .home{font-weight:800;font-size:1.15rem;color:var(--ink);text-decoration:none}
-.topnav ul{list-style:none;display:flex;gap:6px 18px;flex-wrap:wrap;margin:0;padding:0}
-.topnav a{text-decoration:none}
-.topnav a[aria-current]{color:var(--ink);font-weight:700;border-bottom:2px solid var(--accent)}
-.pagefoot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:34px 0 0;font-size:.95rem}
-.pagefoot a{text-decoration:none;font-weight:600}
-.pagefoot a:hover{text-decoration:underline}
-.hook{font-size:clamp(1.1rem,2.3vw,1.3rem);font-weight:600;color:var(--ink);margin:18px 0 6px;line-height:1.4}
-.tech{margin:22px 0 8px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
-.tech summary{cursor:pointer;padding:14px 18px;font-weight:700;color:var(--accent);list-style:none}
-.tech summary::-webkit-details-marker{display:none}
-.tech summary::before{content:"▸ ";display:inline-block;transition:transform .15s}
-.tech[open] summary::before{content:"▾ "}
-.tech-in{padding:0 18px 18px}
-.exp{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:20px;align-items:start;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:18px;margin:16px 0}
-.exp figure{margin:0}
-.exp img{width:100%;border-radius:8px;border:1px solid var(--line);display:block;background:#fff}
-.exp h4{font-family:var(--serif);font-size:1.12rem;margin:2px 0 8px;line-height:1.25}
-.exp p{margin:0 0 8px;font-size:.95rem}
-.exp-k{font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);font-weight:700}
-.exp-r{grid-column:1/-1;max-width:none!important;margin:2px 0 0!important;background:var(--bg);border-left:4px solid var(--accent);padding:12px 16px;border-radius:0 8px 8px 0}
-@media (max-width:720px){.exp{grid-template-columns:1fr}}
-.project>*{min-width:0}
-@media (max-width:720px){.rail dt,.rail dd{margin-top:0}.rail{row-gap:10px}}
-</style>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 <main>
-<nav class="topnav" aria-label="Site" id="top"><a class="home" href="index.html">Tyler Duffrin, PhD</a><ul><li><a href="index.html">Home</a></li><li><a href="thesis.html">Master’s thesis</a></li><li><a href="internship.html">Internship</a></li><li><a href="dissertation.html" aria-current="page">Dissertation</a></li></ul></nav>
-<section class="project" id="dissertation" aria-labelledby="d-h">
-  <dl class="rail">
-    <dt>Role</dt><dd>Graduate Research Assistant</dd>
-    <dt>Where</dt><dd>Clemson, South Carolina</dd>
-    <dt>When</dt><dd>2023 – 2026</dd>
-    <dt>Methods</dt><dd>User testing, psychophysics, qualitative &amp; quantitative methods, R, SPSS</dd>
-    <dt>Outcome</dt><dd>Defended in April 2026, written document currently under revision for submission</dd>
-  </dl>
-  <div class="body">
-    <h2 id="d-h">Perceiving affordances for virtual objects</h2>
-    <p class="sub">Dissertation (Ph.D., 2026) in Human Factors Psychology</p>
-    <p class="hook">Can people tell a sledgehammer from a precision tool in virtual reality just by how it moves in their hand?</p>
-    <div class="shots">
-      <figure><img src="media/exp3-participant.jpg" alt="A person in a lab holding an iPhone at arm's length, facing a monitor that shows a virtual dowel with colored axes" loading="lazy"><figcaption>The phone in my hand drives the virtual dowel on the monitor.</figcaption></figure>
-      <figure><video src="media/exp3-free-wielding.mp4" poster="media/poster-free.jpg" autoplay loop muted playsinline preload="metadata" aria-label="Screen recording of the virtual dowel being freely wielded"></video><figcaption>Every dowel looks the same; only its motion reveals how it is weighted. The blue ring marks each dowel’s actual length.</figcaption></figure>
-    </div>
-    <h3>The question</h3>
-    <p>In virtual reality, users can grasp and manipulate handheld objects that are purely virtual, but because they are purely virtual, they don’t constrain the muscles like physical objects do. When handling physical handheld objects, this muscular exertion is the basis by which a person knows how to use an object correctly as a tool. The question I engaged with in my dissertation was: how can I demonstrate that a person manipulating a completely virtual object can perceive which actions it would be appropriate for, given how it moves in response to their own actions in the virtual space?</p>
-    <h3>What I built</h3>
-    <p>To answer that, people needed a virtual object they could pick up and move freely, in all six degrees of freedom: up/down, left/right, forward/back, and rotation around each of those axes. Instead of relying on specialized VR hardware, I built a controller from an iPhone. A custom app uses the phone’s camera and motion sensors to track exactly where it is and which way it’s pointing, about 60 times a second, and streams that to a simulation on a laptop. The virtual object follows the hand one-to-one, and I gave each object realistic physics: its tip and roll lag behind the hand in a way that depends on how its weight is distributed.</p>
-    <figure class="sys">
-      <div class="scroll">
-      <svg viewBox="0 0 760 400" role="img" aria-labelledby="sys-title sys-desc">
+<nav class="topnav" aria-label="Site"><a class="home" href="index.html">Tyler Duffrin, PhD</a><ul><li><a href="index.html">Home</a></li><li><a href="thesis.html">Master’s thesis</a></li><li><a href="internship.html">Internship</a></li><li><a href="dissertation.html" aria-current=page>Dissertation</a></li></ul></nav>
+<div class="page">
+<dl class="rail">
+<div><dt>Role</dt><dd>Graduate Research Assistant</dd></div>
+<div><dt>Where</dt><dd>Clemson University, South Carolina</dd></div>
+<div><dt>When</dt><dd>2023 – 2026</dd></div>
+<div><dt>Methods</dt><dd>User testing, psychophysics, qualitative and quantitative methods</dd></div>
+<div><dt>Tools</dt><dd>R, SPSS, Xcode, ARKit, Node.js, p5.js, Meta Quest 3</dd></div>
+<div><dt>Outcome</dt><dd>PhD completed, 2026</dd></div>
+</dl>
+<div class="head-area">
+<h1>Can you feel the weight of a virtual tool?</h1>
+<p class="sub">Perceiving affordances for virtual objects · Dissertation (Ph.D., 2026) in Human Factors Psychology</p>
+<p class="answer"><b>Yes, with a little practice.</b> A virtual object puts no force on your hand. But across three experiments, people could use its motion alone to judge how it was weighted and what kind of tool it would make.</p>
+<ul class="go"><li><a class="main" href="https://www.youtube.com/watch?v=MdTJWqXFfgg" target="_blank" rel="noopener">Watch the talk</a></li><li><a href="https://tylerduffrin.com/media/Tyler-Duffrin-Dissertation.pdf" target="_blank" rel="noopener">Full dissertation (PDF)</a></li></ul>
+</div>
+<div class="rest">
+<section class="demo" aria-labelledby="demo-h">
+<h2 id="demo-h">Try it: which one is the hammer?</h2>
+<p>These two sticks look identical, but one is top-heavy. Move your mouse or finger side to side to swing both, and watch how the tips follow.</p>
+<canvas id="swing" role="img" aria-label="Two identical-looking sticks, A and B, that swing as you move. One tip follows quickly; the other lags and overshoots."></canvas>
+<div class="row"><button type="button" data-pick="0">A is the hammer</button><button type="button" data-pick="1">B is the hammer</button><button type="button" id="auto">Swing for me</button><button type="button" id="again">New pair</button></div>
+<p id="say" aria-live="polite"></p>
+<small>A simplified 2D version of the motion model from Experiment 3.</small>
+</section>
+<h2>The question</h2>
+<p>When you pick up a real hammer, the effort in your muscles tells you what it’s good for. A purely virtual object can’t do that. So can a person tell what a virtual object would be good for just from how it moves in response to their hand?</p>
+<h2>What I built</h2>
+<p>Instead of relying on specialized VR hardware, I turned an iPhone into a motion controller. A custom app tracks where the phone is and which way it’s pointing, about 60 times a second, and streams that to a simulation on a laptop. The virtual object’s handle follows the hand one-to-one, while its tip and roll lag behind by an amount that depends on how its weight is distributed.</p>
+<div class="figs crop">
+<figure><img src="media/exp3-participant.jpg" alt="A person in a lab moving an iPhone at arm’s length, facing a monitor that shows a virtual dowel"><figcaption>The phone in my hand drives the virtual dowel on the monitor.</figcaption></figure>
+<figure><div class="vid"><video src="media/exp3-free-wielding.mp4" poster="media/poster-free.jpg" loop muted playsinline preload="metadata" aria-label="Screen recording of the virtual dowel being swung freely"></video></div><figcaption>Every dowel looks the same; only its motion reveals how it is weighted. The blue ring marks the length each dowel is modeled on. Participants could not see it.</figcaption></figure>
+</div>
+<details><summary>Technical details: how the controller works</summary><div class="in">
+<figure class="sys"><div class="scroll"><svg viewBox="0 0 760 400" role="img" aria-labelledby="sys-title sys-desc">
         <title id="sys-title">Experiment 3 system</title>
         <desc id="sys-desc">A participant moves an iPhone; its pose streams through a Node.js WebSocket server to a p5.js simulation shown on a monitor the participant watches. Inside the simulation, the pose is remapped, then two spring-mass-damper systems tuned from each dowel's I1 and I3 produce tip wobble and roll lag before the dowel is drawn.</desc>
         <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
@@ -224,16 +90,10 @@ footer ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px
         <path class="ln" d="M232 326V356H267" marker-end="url(#ah)"/>
         <path class="ln" d="M490 296H522V326H551" marker-end="url(#ah)"/>
         <path class="ln" d="M490 356H522V326"/>
-      </svg>
-      </div>
-      <figcaption>The platform I built for Experiment 3. The phone streams its position and orientation to a browser-based simulation. Two spring-mass-damper systems, tuned from each virtual dowel’s real rotational inertia, make its tip and roll lag behind the hand by different amounts. Every dowel looks the same length, so its motion is the only cue to how it is weighted.</figcaption>
-    </figure>
-    <details class="tech">
-      <summary>Technical details: how the controller works</summary>
-      <div class="tech-in">
-        <p>The controller is a custom iOS app I built in Xcode on Apple’s ARKit framework. It turns an ordinary iPhone into a six-degree-of-freedom handheld input device, then hands its pose to the simulation through five steps.</p>
-    <div class="ctl">
-      <figure class="ctl-phone"><img src="media/controller-app.jpg" alt="The controller app on an iPhone: a panel at the top shows live quaternion values X, Y, Z and W, and a large round RECENTER button fills the middle of the screen" loading="lazy"><figcaption>The app as participants saw it.</figcaption></figure>
+      </svg></div><figcaption>The Experiment 3 platform. Two spring-mass-damper systems, tuned from each dowel’s real rotational inertia, make its tip and roll lag behind the hand by different amounts.</figcaption></figure>
+<p style="margin-top:20px">The controller is a custom iOS app I built in Xcode on Apple’s ARKit framework. It turns an ordinary iPhone into a six-degree-of-freedom handheld input device, then hands its pose to the simulation through five steps.</p>
+<div class="ctl">
+      <figure class="ctl-phone"><img src="media/controller-app.jpg" alt="The controller app on an iPhone: a panel at the top shows live quaternion values X, Y, Z and W, and a large round RECENTER button fills the middle of the screen" loading="lazy"><figcaption>The controller app’s screen.</figcaption></figure>
       <div class="ctl-notes">
         <p class="ctl-k">On the screen</p>
         <dl>
@@ -274,50 +134,44 @@ footer ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px
       </li>
     </ol>
     <p class="ctl-earlier"><b>Earlier version (Experiment 2).</b> The first controller tracked side-to-side position only (one degree of freedom). It sent the x-coordinate as JSON over UDP to port 5005 on the MacBook, where Node.js passed it to p5.js over a WebSocket and mapped −0.6 to 0.6 m onto 0 to 800 pixels. Its screen showed the camera view and a refresh-rate meter, and tapping anywhere set the origin. Experiment 3’s version added full rotation and position tracking, quaternions and the RECENTER button.</p>
-      </div>
-    </details>
-    <h3>What I tested</h3>
-    <p>I ran three experiments, each building on the last. I managed and analyzed all of the data in R.</p>
-    <article class="exp">
-      <figure><a href="media/exp1-vr.jpg" target="_blank" rel="noopener" title="Open full size"><img src="media/exp1-vr.jpg" alt="Left: a participant in a VR headset holding a physical dowel out to the side. Right: two first-person views of a virtual wooden dowel in a replica of the lab" loading="lazy"></a></figure>
-      <div>
-        <p class="exp-k">Experiment 1 · 21 participants · Meta Quest 3</p>
-        <h4>Can people feel a virtual object’s weight distribution?</h4>
-        <p><b>What they did:</b> Wearing a VR headset with hand tracking, participants held a real dowel and wielded a virtual one, then turned a virtual dial until the virtual dowel’s resistance to rotation matched the real one.</p>
-      </div>
-      <p class="exp-r"><b>Result:</b> With feedback, their errors dropped sharply, and the improvement held once feedback was removed.</p>
-    </article>
-    <article class="exp">
-      <figure><a href="media/exp2-dowels.jpg" target="_blank" rel="noopener" title="Open full size"><img src="media/exp2-dowels.jpg" alt="Sixteen thin wooden dowels with metal weights attached at different points along their length" loading="lazy"></a></figure>
-      <div>
-        <p class="exp-k">Experiment 2 · 21 participants · iPhone controller</p>
-        <h4>Does on-screen motion support the same tool judgments as real objects?</h4>
-        <p><b>What they did:</b> Participants rated 16 dowels as hammers or as precision tools, once by wielding the real dowels out of sight and once by moving on-screen versions with the phone.</p>
-      </div>
-      <p class="exp-r"><b>Result:</b> Ratings tracked each dowel’s rotational inertia the same way for real and on-screen versions, and the two closely agreed.</p>
-    </article>
-    <article class="exp">
-      <figure><a href="media/exp3-power-ratings.jpg" target="_blank" rel="noopener" title="Open full size"><img src="media/exp3-power-ratings.jpg" alt="Chart of the power group's mean suitability ratings for nine virtual dowels before and after training: the trend line slopes upward before training and reverses to slope downward after" loading="lazy"></a></figure>
-      <div>
-        <p class="exp-k">Experiment 3 · 22 participants · iPhone controller, full 3D</p>
-        <h4>Can brief training correct how people read a virtual tool?</h4>
-        <p><b>What they did:</b> Participants explored nine 3D virtual dowels (“Move these objects around in your hand… however long you want”), rated each one for a task such as breaking through a surface with a sledgehammer, trained briefly on a matching task, then rated them again.</p>
-      </div>
-      <p class="exp-r"><b>Result:</b> Before training, the power group picked the wrong dowels as the best hammers. After a short hammer task, their ratings flipped to match what people report with real objects (chart). The precision group was accurate from the start, and training sharpened them further.</p>
-    </article>
-    <div class="shots">
-      <figure><video src="media/exp3-power-training.mp4" poster="media/poster-power.jpg" autoplay loop muted playsinline preload="metadata" aria-label="Screen recording of power training: striking a target into a wall with the virtual dowel"></video><figcaption>Power training: striking a target until it is driven flush with the wall, like a nail. Difficult with a bottom-heavy, short object; doable with a top-heavy, long object.</figcaption></figure>
-      <figure><video src="media/exp3-precision-training.mp4" poster="media/poster-precision.jpg" autoplay loop muted playsinline preload="metadata" aria-label="Screen recording of precision training: moving the dowel tip to lit targets arranged in a clock face"></video><figcaption>Precision training: holding the dowel’s tip on whichever of 12 clock-face targets lights up. Doable with a bottom-heavy, short object; difficult with a top-heavy, long object.</figcaption></figure>
-    </div>
-    <h3>What I found</h3>
-    <div class="result"><p>In all three experiments, motion alone was enough. Without any real forces on the hand, people could calibrate to a virtual object and judge whether it suited a power task or a precision task.</p></div>
-    <h3>Why it matters</h3>
-    <p>Most VR and AR systems can’t push back on the hand, so virtual tools often feel weightless and hard to judge. These results show that carefully designed motion can stand in for the missing forces. That opens the door to more convincing training simulators, rehabilitation tools and product prototypes, built on hardware people already own, like a phone, instead of specialized haptic devices.</p>
-    <p style="margin-top:22px"><a href="https://www.youtube.com/watch?v=MdTJWqXFfgg" target="_blank" rel="noopener">Watch the talk on YouTube</a></p>
-    <ul class="links" style="margin-top:14px"><li><a href="media/Tyler-Duffrin-Dissertation.pdf" target="_blank" rel="noopener">Read the dissertation (PDF)</a></li></ul>
-    <div class="pagefoot"><a href="index.html">← Back to home</a><a href="thesis.html">Next: Master’s thesis →</a></div>
-  </div>
-</section>
+      
+</div></details>
+<h2>What I tested</h2>
+<p>I ran three experiments, each building on the last, and analyzed all of the data in R.</p>
+<article class="exp">
+<a class="zoom" href="media/exp1-vr.jpg"><img src="media/exp1-vr.jpg" alt="A participant in a VR headset holding a real dowel, beside two first-person views of a virtual dowel"></a>
+<div><p class="k">Experiment 1 · 21 participants · Meta Quest 3</p>
+<h3>Can people perceive how a virtual object is weighted?</h3>
+<p>Participants held a real dowel and swung a virtual one, then turned a virtual dial until the two seemed equally hard to rotate.</p>
+<p><b>Result:</b> With feedback, their errors dropped by almost half, and the improvement held once feedback was removed.</p></div>
+</article>
+<article class="exp">
+<a class="zoom" href="media/exp2-dowels.jpg"><img src="media/exp2-dowels.jpg" alt="Sixteen thin wooden dowels with metal weights attached at different points along their length"></a>
+<div><p class="k">Experiment 2 · 21 participants · iPhone controller</p>
+<h3>Does on-screen motion support the same judgments as real objects?</h3>
+<p>Participants rated 16 dowels as hammers or as precision tools, once by swinging the real dowels out of sight and once by moving on-screen versions with the phone.</p>
+<p><b>Result:</b> Ratings followed each dowel’s weighting the same way for real and on-screen versions.</p></div>
+</article>
+<article class="exp">
+<a class="zoom" href="media/exp3-power-ratings.jpg"><img src="media/exp3-power-ratings.jpg" alt="Chart of the power group’s ratings for nine virtual dowels: the trend slopes upward before training and downward after"></a>
+<div><p class="k">Experiment 3 · 22 participants · iPhone controller, full 3D</p>
+<h3>Can brief training correct how people read a virtual tool?</h3>
+<p>Participants rated nine virtual dowels for a power task, like swinging a sledgehammer, or a precision task. Then they trained briefly and rated them again.</p>
+<p><b>Result:</b> Before training, the power group picked the wrong dowels as the best hammers: they mistook quick, responsive dowels for powerful ones. After a short hammering task, their ratings flipped to match what people report with real objects. The precision group had the right pattern from the start, and training sharpened it.</p></div>
+<div class="figs">
+<figure><div class="vid"><video src="media/exp3-power-training.mp4" poster="media/poster-power.jpg" loop muted playsinline preload="metadata" aria-label="Screen recording of power training: striking a target into a wall with the virtual dowel"></video></div><figcaption>Power training: striking a target until it is flush with the wall, like a nail.</figcaption></figure>
+<figure><div class="vid"><video src="media/exp3-precision-training.mp4" poster="media/poster-precision.jpg" loop muted playsinline preload="metadata" aria-label="Screen recording of precision training: moving the dowel tip to lit targets arranged like a clock face"></video></div><figcaption>Precision training: holding the tip on whichever of 12 targets lights up.</figcaption></figure>
+</div>
+</article>
+<h2>What I found</h2>
+<p>Motion can carry the information that people normally get from force, but they may need brief practice to read it correctly. Once they had it, their judgments of virtual tools lined up with what people report for real ones.</p>
+<h2>Why it matters</h2>
+<p>Most VR and AR systems can’t push back on the hand, so virtual tools often feel weightless and hard to judge. Carefully designed motion can help stand in for the missing forces. That could mean more convincing training simulators, rehabilitation tools and product prototypes, built on hardware people already own, like a phone.</p>
+<div class="foot"><a href="index.html">← Back to home</a><a href="thesis.html">Next: Master’s thesis →</a></div>
+</div>
+</div>
 </main>
+<script src="site.js"></script>
+<script src="swing.js"></script>
 </body>
 </html>
